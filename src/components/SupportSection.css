@@ -1,0 +1,264 @@
+.support-section {
+    background: linear-gradient(180deg, #110e1b 0%, #2a1b2d 50%, #110e1b 100%);
+    padding: 6rem 2rem;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Subtle pattern overlay */
+.support-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.support-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Left Side */
+.support-image-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hotline-box {
+    margin-bottom: 3rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem 3rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.hotline-label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hotline-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.2rem;
+    color: #25D366;
+    text-decoration: none;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: transform 0.3s ease;
+}
+
+.hotline-number:hover {
+    transform: scale(1.05);
+}
+
+.phone-icon {
+    font-size: 1.8rem;
+}
+
+.support-bike-img {
+    max-width: 120%;
+    width: 600px;
+    /* Slightly larger presentation */
+    height: auto;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+    transform: rotate(-5deg);
+    transition: transform 0.5s ease;
+}
+
+.support-image-wrapper:hover .support-bike-img {
+    transform: rotate(0deg) scale(1.02);
+}
+
+/* Right Side */
+.support-content {
+    flex: 1;
+}
+
+.support-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    background: linear-gradient(to right, #fff, #aaa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.support-subtitle {
+    font-family: 'Inter', sans-serif;
+    color: #bbb;
+    margin-bottom: 3.5rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 80%;
+}
+
+.support-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.support-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    color: #111;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.support-card:hover {
+    transform: translateX(10px) translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.card-icon-box {
+    font-size: 2rem;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: #f0f0f0;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.card-text {
+    flex: 1;
+}
+
+.card-heading {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.6rem;
+    margin: 0 0 0.2rem 0;
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.1;
+    color: #111;
+}
+
+.card-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.highlight-text {
+    color: #dc143c;
+    font-weight: 700;
+}
+
+.card-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: #dc143c;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 0.5rem;
+    display: inline-block;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.card-link:hover {
+    border-bottom-color: #dc143c;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .support-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 4rem;
+    }
+
+    .support-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .support-image-wrapper {
+        order: 1;
+    }
+
+    .support-bike-img {
+        max-width: 100%;
+        transform: rotate(0);
+    }
+
+    .hotline-number {
+        justify-content: center;
+    }
+
+    .support-content {
+        order: 2;
+        width: 100%;
+    }
+
+    .support-card {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .support-section {
+        padding: 4rem 1.5rem;
+    }
+
+    .support-title {
+        font-size: 2.5rem;
+    }
+
+    .hotline-number {
+        font-size: 1.8rem;
+    }
+
+    .support-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .card-icon-box {
+        margin: 0 auto 1rem auto;
+    }
+}

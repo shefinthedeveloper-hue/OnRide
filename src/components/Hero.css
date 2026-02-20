@@ -1,0 +1,84 @@
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    /* Darken image slightly for text contrast */
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 1rem;
+}
+
+.hero-title {
+    font-family: 'Oswald', sans-serif;
+    /* Fallback if specific font not loaded */
+    font-size: clamp(3rem, 10vw, 8rem);
+    /* Responsive font size */
+    font-weight: 700;
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: -2px;
+    position: relative;
+    display: inline-block;
+
+    /* Paint smear effect background */
+    background-image: url('https://img.freepik.com/free-vector/red-brush-stroke-vector-collection_1055-1662.jpg?w=1380&t=st=1697660000~exp=1697660600~hmac=...');
+    /* Placeholder for paint effect, using CSS gradient as fallback below */
+    background: linear-gradient(90deg, transparent 0%, rgba(220, 20, 60, 0.8) 10%, rgba(220, 20, 60, 0.9) 50%, rgba(220, 20, 60, 0.8) 90%, transparent 100%);
+    padding: 1rem 2rem;
+    transform: skew(-5deg);
+    /* Slight italic/skew for speed look */
+}
+
+.outline-text {
+    /* Creating the "hollow" text effect */
+    color: transparent;
+    -webkit-text-stroke: 2px white;
+    position: relative;
+    z-index: 2;
+}
+
+/* Add a grunge texture overlay if possible, or keep clean */
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3.5rem;
+        padding: 0.5rem 1rem;
+    }
+}

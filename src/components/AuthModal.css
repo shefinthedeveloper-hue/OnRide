@@ -1,0 +1,366 @@
+/* ─── Overlay ─────────────────────────────────────────────── */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: overlayFadeIn 0.3s ease;
+}
+
+@keyframes overlayFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ─── Modal card ──────────────────────────────────────────── */
+.auth-modal {
+    position: relative;
+    background: #0f0f0f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 2.4rem 2.2rem 2rem;
+    width: 100%;
+    max-width: 440px;
+    color: #fff;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+    animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+}
+
+/* Subtle top gradient stripe */
+.auth-modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b00, #ff9a40, #ff6b00);
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ─── Close button ────────────────────────────────────────── */
+.auth-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #aaa;
+    font-size: 1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.auth-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+/* ─── Brand ───────────────────────────────────────────────── */
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.4rem;
+}
+
+.auth-brand-logo {
+    height: 36px;
+    width: auto;
+}
+
+.auth-brand-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #fff, #ccc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ─── Tabs ────────────────────────────────────────────────── */
+.auth-tabs {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 1.4rem;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 0.55rem 0;
+    border: none;
+    background: transparent;
+    color: #888;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.auth-tab.active {
+    background: #ff6b00;
+    color: #fff;
+}
+
+/* ─── Title / Subtitle ────────────────────────────────────── */
+.auth-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 0.3rem;
+}
+
+.auth-subtitle {
+    font-size: 0.85rem;
+    color: #888;
+    margin: 0 0 1.3rem;
+}
+
+/* ─── Social buttons ──────────────────────────────────────── */
+.auth-social {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.social-btn.google {
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+}
+
+.social-btn.google:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.social-btn.facebook {
+    background: rgba(24, 119, 242, 0.12);
+    color: #6fa4f5;
+    border-color: rgba(24, 119, 242, 0.3);
+}
+
+.social-btn.facebook:hover {
+    background: rgba(24, 119, 242, 0.25);
+}
+
+/* ─── Divider ─────────────────────────────────────────────── */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #444;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Form ────────────────────────────────────────────────── */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.auth-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.auth-input-group .input-icon {
+    position: absolute;
+    left: 14px;
+    font-size: 1.05rem;
+    color: #555;
+    pointer-events: none;
+}
+
+.auth-input-group input {
+    width: 100%;
+    padding: 0.78rem 2.8rem 0.78rem 2.6rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    box-sizing: border-box;
+}
+
+.auth-input-group input::placeholder {
+    color: #555;
+}
+
+.auth-input-group input:focus {
+    border-color: #ff6b00;
+    background: rgba(255, 107, 0, 0.05);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: #aaa;
+}
+
+.auth-forgot {
+    text-align: right;
+    margin-top: -4px;
+}
+
+.auth-forgot a {
+    font-size: 0.8rem;
+    color: #ff6b00;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.auth-forgot a:hover {
+    opacity: 0.75;
+}
+
+/* ─── Submit ──────────────────────────────────────────────── */
+.auth-submit {
+    margin-top: 0.4rem;
+    padding: 0.85rem;
+    background: linear-gradient(135deg, #ff6b00, #ff9a40);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+}
+
+.auth-submit:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.auth-submit:active {
+    transform: translateY(0);
+}
+
+/* ─── Switch / Later ──────────────────────────────────────── */
+.auth-switch {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #666;
+    margin: 1rem 0 0;
+}
+
+.auth-switch-btn {
+    background: none;
+    border: none;
+    color: #ff6b00;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity 0.2s;
+}
+
+.auth-switch-btn:hover {
+    opacity: 0.75;
+}
+
+.auth-later {
+    display: block;
+    width: 100%;
+    margin-top: 0.6rem;
+    background: none;
+    border: none;
+    color: #444;
+    font-size: 0.82rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    transition: color 0.2s;
+}
+
+.auth-later:hover {
+    color: #888;
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .auth-modal {
+        margin: 1rem;
+        padding: 2rem 1.4rem 1.6rem;
+    }
+}
